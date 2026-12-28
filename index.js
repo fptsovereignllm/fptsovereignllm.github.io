@@ -31,7 +31,7 @@ function mark(form,field,text){
 
 async function submit(ev){
   ev.preventDefault(); const f=ev.target, b=$('button',f), d=Object.fromEntries(new FormData(f)); d.consent=f.elements.consent.checked; d.lang=root.dataset.lang; if(TEST)d.test=TEST; mark(f);
-  for(const k of ['name','email','role','nickname'])if(!(d[k]||'').trim())return mark(f,k,T('Vui lòng điền thông tin này.','Please fill in this field.'));
+  for(const k of ['name','email','phone','role','profile','nickname'])if(!(d[k]||'').trim())return mark(f,k,T('Vui lòng điền thông tin này.','Please fill in this field.'));
   if(!d.consent)return mark(f,'consent',T('Chúng tôi cần bạn đồng ý để xử lý hồ sơ.','We need your consent to process the application.'));
   b.disabled=true; try{const r=await call('POST','apply',{body:d}); sentTo=d.email.trim(); testLink=r.test_link||''; paint(); $('#done').focus()}
   catch(e){mark(f,e.data&&e.data.field,message(e))} finally{b.disabled=false}

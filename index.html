@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="style.css">
 <script src="config.js?v=3"></script>
 <script src="common.js?v=3"></script>
-<script src="index.js?v=3" defer></script>
+<script src="index.js?v=4" defer></script>
 </head>
 <body>
 <header><div class="wrap">
@@ -79,14 +79,15 @@
     <div class="fields">
       <label class="f"><span lang="vi">Họ và tên</span><span lang="en">Full name</span><input type="text" name="name" autocomplete="name" maxlength="80" required></label>
       <label class="f">Email<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
-      <label class="f"><span lang="vi">Số điện thoại</span><span lang="en">Phone</span> <small><span lang="vi">(không bắt buộc)</span><span lang="en">(optional)</span></small><input type="tel" name="phone" autocomplete="tel" maxlength="30"></label>
+      <label class="f"><span lang="vi">Số điện thoại</span><span lang="en">Phone</span><input type="tel" name="phone" autocomplete="tel" maxlength="30" required></label>
       <label class="f"><span lang="vi">Vị trí ứng tuyển</span><span lang="en">Role</span><select name="role" required><option value=""></option></select></label>
       <label class="f"><span lang="vi">Nơi làm việc hoặc trường học</span><span lang="en">Employer or university</span> <small><span lang="vi">(không bắt buộc)</span><span lang="en">(optional)</span></small><input type="text" name="organisation" autocomplete="organization" maxlength="120"></label>
-      <label class="f"><span lang="vi">CV, GitHub hoặc LinkedIn</span><span lang="en">CV, GitHub or LinkedIn</span> <small><span lang="vi">(không bắt buộc)</span><span lang="en">(optional)</span></small><input type="url" name="profile" placeholder="https://" maxlength="300"></label>
+      <label class="f"><span lang="vi">CV, GitHub hoặc LinkedIn</span><span lang="en">CV, GitHub or LinkedIn</span><input type="url" name="profile" placeholder="https://" maxlength="300" required></label>
       <label class="f wide"><span lang="vi">Biệt danh trên bảng xếp hạng</span><span lang="en">Nickname for the leaderboard</span><input type="text" name="nickname" autocomplete="off" maxlength="24" required><span class="hint"><span lang="vi">Bảng xếp hạng công khai chỉ hiển thị biệt danh, mô hình nguồn và điểm, không hiển thị tên thật hay email.</span><span lang="en">The public leaderboard shows only your nickname, base model and scores, never your real name or email.</span></span></label>
       <label class="trap" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
       <div class="wide"><label class="check"><input type="checkbox" name="consent" required><span><span lang="vi">Tôi đồng ý để FPT dùng thông tin và tệp tôi gửi để tổ chức thử thách này và liên hệ với tôi về hồ sơ ứng tuyển. Dữ liệu được xóa sau <span data-months>12</span> tháng, hoặc sớm hơn nếu tôi yêu cầu.</span><span lang="en">I agree that FPT uses my details and files to run this challenge and to contact me about my application. The data are deleted after <span data-months>12</span> months, or earlier if I ask.</span></span></label></div>
     </div>
+    <p class="dim small"><span lang="vi">Mỗi người chỉ đăng ký một lần. Chúng tôi đối chiếu thông tin và bài nộp để phát hiện đăng ký trùng.</span><span lang="en">One application per person. We compare details and entries to find repeated applications.</span></p>
     <button class="main" type="submit"><span lang="vi">Gửi đăng ký</span><span lang="en">Send application</span></button>
     <p id="problem" class="err" role="alert" hidden></p>
   </form>

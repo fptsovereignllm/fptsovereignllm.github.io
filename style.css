@@ -47,7 +47,7 @@ section{padding:52px 0;border-bottom:1px solid var(--line)}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:24px}
 .three>div{border-top:4px solid var(--line);padding-top:14px}
 .three .code{border-color:var(--code)}.three .math{border-color:var(--math)}.three .agent{border-color:var(--agent)}
-.steps{list-style:none;counter-reset:s;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.steps{list-style:none;counter-reset:s;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
 .steps li{counter-increment:s}
 .steps li::before{content:counter(s);display:block;font-size:1.5rem;font-weight:700;color:var(--accent);margin-bottom:4px}
 .steps p{font-size:.97rem;margin:0}

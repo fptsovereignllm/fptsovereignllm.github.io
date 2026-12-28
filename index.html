@@ -8,10 +8,10 @@
 <title>FPT Sovereign LLM Challenge</title>
 <meta name="description" content="How far can you take a model with fewer than 5 billion parameters? A technical challenge for scientists and engineers who want to train large language models at FPT.">
 <meta property="og:title" content="FPT Sovereign LLM Challenge">
-<meta property="og:description" content="How far can you take a model with fewer than 5 billion parameters? 36 private cases in coding, math and tool use, in Vietnamese and English.">
+<meta property="og:description" content="How far can you take a model with fewer than 5 billion parameters? 36 hidden cases in coding, math and tool use, in Vietnamese and English.">
 <meta property="og:type" content="website">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script src="config.js?v=5"></script>
 <script src="common.js?v=3"></script>
 <script src="index.js?v=4" defer></script>
@@ -34,7 +34,7 @@
     <p><a class="main" href="#apply"><span lang="vi">Đăng ký tham gia</span><span lang="en">Apply</span></a></p>
   </div>
   <figure class="cases">
-    <figcaption><span lang="vi">36 bài kiểm tra ẩn và trọng số từng phần</span><span lang="en">36 private cases and the weight of each track</span></figcaption>
+    <figcaption><span lang="vi">36 bài kiểm tra ẩn và trọng số từng phần</span><span lang="en">36 hidden cases and the weight of each track</span></figcaption>
     <div class="track code"><div><span lang="vi">Lập trình</span><span lang="en">Coding</span><b>35%</b></div><div class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
     <div class="track math"><div><span lang="vi">Toán</span><span lang="en">Math</span><b>30%</b></div><div class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
     <div class="track agent"><div><span lang="vi">Sử dụng công cụ</span><span lang="en">Tool use</span><b>35%</b></div><div class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
@@ -67,7 +67,8 @@
     <li><h3><span lang="vi">Đăng ký</span><span lang="en">Apply</span></h3><p lang="vi">Điền biểu mẫu bên dưới. Chúng tôi gửi liên kết cá nhân đến email của bạn. Thời hạn 7 ngày bắt đầu từ lúc này.</p><p lang="en">Fill in the form below. We send a personal link to your email address. Your seven days start at this moment.</p></li>
     <li><h3><span lang="vi">Đọc đề bài</span><span lang="en">Read the statement</span></h3><p lang="vi">Trang cá nhân có đầy đủ đề bài, thể lệ và bộ công cụ kèm 18 bài luyện tập.</p><p lang="en">Your personal page has the full problem statement, the rules, and a kit with 18 practice cases.</p></li>
     <li><h3><span lang="vi">Nộp bài</span><span lang="en">Submit</span></h3><p lang="vi">Tải lên cấu hình, báo cáo và trọng số nếu bạn đã huấn luyện. Bạn được nộp tối đa hai lần, chúng tôi lấy điểm cao hơn.</p><p lang="en">Upload your configuration, your report, and your weights if you trained the model. You can submit at most twice. The better score counts.</p></li>
-    <li><h3><span lang="vi">Nhận kết quả</span><span lang="en">Get your result</span></h3><p lang="vi">Hệ thống tự động chấm bài trên máy NVIDIA DGX Spark của chúng tôi, mỗi lượt tối đa một giờ cộng thời gian chờ. Bạn nhận điểm qua email.</p><p lang="en">Our NVIDIA DGX Spark grades every entry automatically. One run takes up to an hour, plus the time in the queue. You get the score by email.</p></li>
+    <li><h3><span lang="vi">Nhận kết quả</span><span lang="en">Get your result</span></h3><p lang="vi">Hệ thống tự động chấm bài trên máy NVIDIA DGX Spark của chúng tôi, mỗi lượt tối đa một giờ cộng thời gian chờ. Bạn nhận điểm qua email, và điểm cao nhất của bạn được đưa lên bảng xếp hạng công khai.</p><p lang="en">Our NVIDIA DGX Spark grades every entry automatically. One run takes up to an hour, plus the time in the queue. You get the score by email, and your best one goes on the public leaderboard.</p></li>
+    <li><h3><span lang="vi">Vào vòng chung kết</span><span lang="en">Reach the final</span></h3><p lang="vi">Mỗi thứ Bảy, 10 người dẫn đầu được chấm trên 200 bài kiểm tra riêng. 5 người tốt nhất được mời phỏng vấn. Bạn không cần nộp thêm gì.</p><p lang="en">Every Saturday, the top 10 are tested on 200 private cases. The best 5 are invited to an interview. You do not have to hand in anything else.</p></li>
   </ol>
 </section>
 
@@ -99,8 +100,8 @@
 </section>
 
 <section id="leaderboard">
-  <h2><span lang="vi">Bảng xếp hạng</span><span lang="en">Leaderboard</span></h2>
-  <p class="dim"><span lang="vi">Mỗi ứng viên được xếp hạng theo bài nộp có điểm cao nhất. Bài kiểm tra chỉ có 36 bài, vì vậy chênh lệch 10 điểm vẫn có thể là do ngẫu nhiên. Điểm số chỉ là một phần của buổi phỏng vấn kỹ thuật.</span><span lang="en">Each applicant is ranked by their best submission. The test has only 36 cases, so even a difference of 10 points can be chance. The score is one part of the technical interview.</span></p>
+  <h2><span lang="vi">Bảng xếp hạng công khai</span><span lang="en">Public leaderboard</span></h2>
+  <p class="dim"><span lang="vi">Mỗi ứng viên được xếp hạng theo bài nộp có điểm cao nhất. Điểm ở đây tính trên 36 bài, vì vậy chênh lệch 10 điểm vẫn có thể là do ngẫu nhiên. Mỗi tuần, vào 00:00 thứ Bảy (giờ Việt Nam), 10 ứng viên dẫn đầu bảng xếp hạng công khai và chưa được mời sẽ được chấm trên 200 bài kiểm tra riêng. 5 người có kết quả tốt nhất được mời phỏng vấn.</span><span lang="en">Each applicant is ranked by their best submission. These scores come from 36 cases, so even a difference of 10 points can be chance. Every Saturday at 00:00 (Vietnam time), the 10 best applicants on the public leaderboard who have not been invited yet are tested on 200 private cases. The best 5 are invited to an interview.</span></p>
   <div id="board"></div>
 </section>
 </main>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi" data-lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self' https:; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>FPT Sovereign LLM Challenge</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="config.js?v=3"></script>
+<script src="common.js?v=3"></script>
+<script src="entry.js?v=3" defer></script>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="./"><img src="icon.svg" alt="">FPT Sovereign LLM Challenge</a>
+  <nav id="menu" hidden><a href="#" data-to="statement"><span lang="vi">Đề bài</span><span lang="en">Problem statement</span></a><a href="#" data-to="upload"><span lang="vi">Nộp bài</span><span lang="en">Submit</span></a><a href="#" data-to="results"><span lang="vi">Kết quả</span><span lang="en">Results</span></a></nav>
+  <div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-lang-button="vi">Tiếng Việt</button><button type="button" data-lang-button="en">English</button></div>
+</div></header>
+<main class="wrap">
+  <section id="top"><h1 id="hello"><span lang="vi">Trang cá nhân</span><span lang="en">Your personal page</span></h1><div id="gate" class="note" role="status"><p><span lang="vi">Đang tải…</span><span lang="en">Loading…</span></p></div><div id="status" class="status" hidden></div></section>
+  <div id="content" hidden>
+    <section id="statement"><h2><span lang="vi">Đề bài</span><span lang="en">Problem statement</span></h2>
+      <p lang="vi">Hãy đọc thể lệ trước, sau đó tải bộ công cụ. Bộ công cụ có trình chạy giống hệt trình chạy chúng tôi dùng để chấm và 18 bài luyện tập. Thể lệ và hướng dẫn được viết bằng tiếng Anh.</p>
+      <p lang="en">Read the rules first, then download the kit. It contains the same runner that we use for grading and 18 practice cases.</p>
+      <p><button type="button" class="main" id="kit"><span lang="vi">Tải bộ công cụ (ZIP)</span><span lang="en">Download the kit (ZIP)</span></button> <span id="kit-note" class="err" role="alert"></span></p>
+      <div class="tabs" role="group"><button type="button" class="plain" data-doc="rules" aria-pressed="false"><span lang="vi">Thể lệ</span><span lang="en">Rules</span></button><button type="button" class="plain" data-doc="kit" aria-pressed="false"><span lang="vi">Hướng dẫn dùng bộ công cụ</span><span lang="en">Kit guide</span></button></div>
+      <div id="doc" class="doc" hidden></div></section>
+    <section id="upload"><h2><span lang="vi">Nộp bài</span><span lang="en">Submit your solution</span></h2><div id="files"></div></section>
+    <section id="results"><h2><span lang="vi">Bài đã nộp và kết quả</span><span lang="en">Your submissions and results</span></h2><div id="subs"></div></section>
+  </div>
+</main>
+<footer><div class="wrap"><p id="contact"></p><p><span lang="vi">Liên kết này là của riêng bạn. Đừng chia sẻ, vì ai có liên kết đều có thể nộp bài thay bạn.</span><span lang="en">This link is personal. Do not share it: anyone who has it can submit in your name.</span></p></div></footer>
+<noscript><div class="wrap"><p>Trang này cần JavaScript. This page needs JavaScript.</p></div></noscript>
+</body>
+</html>

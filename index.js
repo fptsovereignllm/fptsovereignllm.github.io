@@ -1,0 +1,52 @@
+'use strict';
+const TEST=new URLSearchParams(location.search).get('test')||'';      /* the private test link ends in ?test=CODE */
+let info=null, board=null, state='wait', sentTo='', testLink='', fail=null;
+
+function paint(){
+  const n=$('#notice'), open=state==='open'&&!sentTo; $('#form').hidden=!open; $('#again').hidden=state!=='open'&&state!=='closed'; $('#done').hidden=!sentTo; n.hidden=state==='open'&&!TEST;
+  fill(n,el('p',{},{open:T('Chế độ thử nghiệm: chỉ người có liên kết thử này mới đăng ký được.','Test mode: only people with this test link can apply.'),wait:T('Đang kết nối với máy chủ…','Connecting to the server…'),soon:T('Cổng đăng ký sẽ sớm được mở tại trang này.','Applications will open on this page soon.'),closed:T('Đã hết hạn đăng ký. Nếu đã có liên kết cá nhân, bạn vẫn dùng được đến hết thời hạn của liên kết.','Applications are closed. If you already have a personal link, it keeps working until its own deadline.'),down:T('Hiện không kết nối được với máy chủ đăng ký. Vui lòng tải lại trang sau ít phút.','The application server cannot be reached right now. Please reload this page in a few minutes.')}[state]||''));
+  const c=$('#closes'); c.hidden=!(info&&info.closes&&state==='open'); if(!c.hidden)c.textContent=T('Hạn đăng ký: ','Apply by: ')+when(Date.parse(info.closes+'+07:00')/1000);
+  $('#contact').textContent=info&&info.contact?T('Câu hỏi xin gửi về ','Questions? Write to ')+info.contact:'';
+  if(sentTo){
+    fill($('#done'),el('p',{},el('strong',{},T('Đã nhận đăng ký.','We have your application.'))),el('p',{},T(`Chúng tôi đang gửi liên kết cá nhân đến ${sentTo}. Nếu sau 10 phút chưa thấy email, hãy kiểm tra thư rác hoặc dùng mục "Gửi lại liên kết".`,`We are sending your personal link to ${sentTo}. If nothing arrives within ten minutes, check your spam folder or use "Send my link again".`)),
+      testLink&&el('p',{},T('Chế độ thử nghiệm: hệ thống có thể chưa gửi được email, nên bạn mở trang cá nhân ngay tại đây: ','Test mode: emails may not be set up yet, so you can open your page right here: '),el('a',{href:testLink},T('mở trang cá nhân','open your personal page'))));
+  }
+  const s=$('[name=role]'); s.options[0].textContent=T('Chọn vị trí','Choose a role'); paintBoard();
+}
+
+function paintBoard(){
+  const b=$('#board'), rows=board?[...board.rows,...board.references.map(r=>({...r,ref:true}))].sort((x,y)=>y.score-x.score):[]; 
+  if(!rows.length){fill(b,el('p',{},state==='wait'?T('Đang tải…','Loading…'):T('Chưa có bài nào được chấm. Kết quả sẽ xuất hiện tại đây.','No entry has been graded yet. Results will appear here.')));return}
+  const head=[['#'],[T('Biệt danh','Nickname')],[T('Điểm','Score'),1],[T('Lập trình','Coding'),1],[T('Toán','Math'),1],[T('Công cụ','Tool use'),1],[T('Mô hình nguồn','Base model')],[T('Chấm ngày','Graded')]];
+  fill(b,el('div',{class:'scroll',tabindex:0,role:'region','aria-label':T('Bảng xếp hạng','Leaderboard')},el('table',{},el('thead',{},el('tr',{},...head.map(([t,n])=>el('th',{class:n&&'num',scope:'col'},t)))),el('tbody',{},...rows.map(r=>el('tr',{class:r.ref&&'ref'},
+    el('td',{},r.ref?'–':String(r.rank)),el('td',{},r.ref?T(r.name_vi||r.name,r.name):r.nickname),el('td',{class:'num score'},points(r.score)),el('td',{class:'num'},pct(r.code)),el('td',{class:'num'},pct(r.math)),el('td',{class:'num'},pct(r.agent)),el('td',{},model(r.base)+(r.weights==='custom'?T(' (đã huấn luyện)',' (trained)'):'')),el('td',{},r.graded?day(r.graded):'')))))),
+    board.waiting?el('p',{class:'dim small'},T(`${board.waiting} bài nộp đang chờ hoặc đang được chấm.`,`${board.waiting} ${board.waiting===1?'submission is':'submissions are'} waiting or being graded.`)):'');
+}
+
+function mark(form,field,text){
+  $$('.err',form).forEach(e=>e.id!=='problem'&&e.remove()); $$('[aria-invalid]',form).forEach(e=>{e.removeAttribute('aria-invalid');e.removeAttribute('aria-describedby')}); const p=$('#problem'); if(form.id==='form')p.hidden=true; if(!text)return;
+  const f=field&&form.elements[field]; if(!f){if(form.id==='form'){p.textContent=text;p.hidden=false}else $('#sent').textContent=text;return}
+  f.setAttribute('aria-invalid','true'); f.setAttribute('aria-describedby','e-'+field); (f.type==='checkbox'?f.closest('div'):f.parentElement).append(el('span',{class:'err',id:'e-'+field},text)); f.focus();
+}
+
+async function submit(ev){
+  ev.preventDefault(); const f=ev.target, b=$('button',f), d=Object.fromEntries(new FormData(f)); d.consent=f.elements.consent.checked; d.lang=root.dataset.lang; if(TEST)d.test=TEST; mark(f);
+  for(const k of ['name','email','role','nickname'])if(!(d[k]||'').trim())return mark(f,k,T('Vui lòng điền thông tin này.','Please fill in this field.'));
+  if(!d.consent)return mark(f,'consent',T('Chúng tôi cần bạn đồng ý để xử lý hồ sơ.','We need your consent to process the application.'));
+  b.disabled=true; try{const r=await call('POST','apply',{body:d}); sentTo=d.email.trim(); testLink=r.test_link||''; paint(); $('#done').focus()}
+  catch(e){mark(f,e.data&&e.data.field,message(e))} finally{b.disabled=false}
+}
+async function resend(ev){
+  ev.preventDefault(); const f=ev.target, b=$('button',f); mark(f); $('#sent').textContent=''; b.disabled=true;
+  try{await call('POST','resend',{body:{email:f.elements.email.value}}); $('#sent').textContent=T('Nếu email này đã đăng ký, liên kết sẽ đến trong vài phút.','If this address has applied, the link arrives in a few minutes.')}
+  catch(e){mark(f,e.data&&e.data.field,message(e))} finally{b.disabled=false}
+}
+
+async function load(){
+  if(API==null||window.PORTAL.testing&&!TEST){state='soon';return paint()}
+  try{info=await call('GET','info')}catch{state='down';return paint()}
+  state=info.closed?'closed':'open'; const s=$('[name=role]'); s.append(...info.roles.map(r=>el('option',{value:r},r))); $$('[data-months]').forEach(e=>e.textContent=info.retention_months);
+  $('#leaderboard').hidden=!info.leaderboard; paint(); if(info.leaderboard)refresh();
+}
+async function refresh(){try{board=await call('GET','leaderboard');paintBoard()}catch{} setTimeout(refresh,60000)}
+document.addEventListener('lang',paint); $('#form').addEventListener('submit',submit); $('#resend').addEventListener('submit',resend); load();

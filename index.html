@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="vi" data-lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self' https:; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>FPT Sovereign LLM Challenge</title>
+<meta name="description" content="How far can you take a model with fewer than 5 billion parameters? A technical challenge for scientists and engineers who want to train large language models at FPT.">
+<meta property="og:title" content="FPT Sovereign LLM Challenge">
+<meta property="og:description" content="How far can you take a model with fewer than 5 billion parameters? 36 private cases in coding, math and tool use, in Vietnamese and English.">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="config.js?v=3"></script>
+<script src="common.js?v=3"></script>
+<script src="index.js?v=3" defer></script>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="./"><img src="icon.svg" alt="">FPT Sovereign LLM Challenge</a>
+  <nav><a href="#apply"><span lang="vi">Đăng ký</span><span lang="en">Apply</span></a><a href="#leaderboard"><span lang="vi">Bảng xếp hạng</span><span lang="en">Leaderboard</span></a></nav>
+  <div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button type="button" data-lang-button="vi">Tiếng Việt</button><button type="button" data-lang-button="en">English</button></div>
+</div></header>
+
+<main class="wrap">
+<section class="hero">
+  <div>
+    <h1><span lang="vi">Bạn có thể đưa một mô hình dưới 5 tỷ tham số đi xa đến đâu?</span><span lang="en">How far can you take a model with fewer than 5 billion parameters?</span></h1>
+    <p lang="vi">FPT đang tuyển các nhà khoa học và kỹ sư để huấn luyện các mô hình ngôn ngữ lớn trọng số mở, ngang tầm các mô hình tiên tiến nhất, trên hạ tầng phần cứng tối tân. Chúng tôi hướng tới năng lực tiếng Việt hàng đầu.</p>
+    <p lang="en">FPT is recruiting scientists and engineers to train frontier-level openweight LLMs on state-of-the-art hardware. Our goal is best-in-class Vietnamese performance.</p>
+    <p lang="vi">Đây là thử thách cá nhân của vòng kỹ thuật. Bạn chọn một mô hình nguồn mở nhỏ và khai thác nó tốt nhất có thể. Chúng tôi tự chạy bài của bạn và gửi kết quả.</p>
+    <p lang="en">This individual challenge is the technical round. You take a small open model and get as much out of it as you can. We run your entry ourselves and send you the result.</p>
+    <p><a class="main" href="#apply"><span lang="vi">Đăng ký tham gia</span><span lang="en">Apply</span></a></p>
+  </div>
+  <figure class="cases">
+    <figcaption><span lang="vi">36 bài kiểm tra ẩn và trọng số từng phần</span><span lang="en">36 private cases and the weight of each track</span></figcaption>
+    <div class="track code"><div><span lang="vi">Lập trình</span><span lang="en">Coding</span><b>35%</b></div><div class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="track math"><div><span lang="vi">Toán</span><span lang="en">Math</span><b>30%</b></div><div class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="track agent"><div><span lang="vi">Sử dụng công cụ</span><span lang="en">Tool use</span><b>35%</b></div><div class="cells" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="key"><span><span lang="vi">Tiếng Việt</span><span lang="en">Vietnamese</span></span><span><span lang="vi">Tiếng Anh</span><span lang="en">English</span></span></div>
+  </figure>
+</section>
+
+<section>
+  <h2><span lang="vi">Mô hình phải làm gì</span><span lang="en">What the model has to do</span></h2>
+  <div class="three">
+    <div class="code"><h3><span lang="vi">Lập trình</span><span lang="en">Coding</span></h3>
+      <p lang="vi">Viết một hàm Python vượt qua mọi bộ kiểm thử ẩn.</p><p lang="en">Write a Python function that passes every hidden test.</p></div>
+    <div class="math"><h3><span lang="vi">Toán</span><span lang="en">Math</span></h3>
+      <p lang="vi">Giải một bài toán đếm không thể giải bằng cách duyệt vét cạn. Đáp án là một số nguyên.</p><p lang="en">Solve a counting problem that brute force cannot reach. The answer is one integer.</p></div>
+    <div class="agent"><h3><span lang="vi">Sử dụng công cụ</span><span lang="en">Tool use</span></h3>
+      <p lang="vi">Xử lý một loạt hồ sơ theo quy định, trong đó quyết định trước có thể làm thay đổi quyết định sau.</p><p lang="en">Work through a set of records under a policy in which one decision can change the next.</p></div>
+  </div>
+  <ul class="facts">
+    <li><span lang="vi">Mỗi bài được sinh tối đa 12.288 token, tính cả phần suy luận.</span><span lang="en">12,288 generated tokens per case, reasoning included.</span></li>
+    <li><span lang="vi">Mô hình được viết và chạy Python nhưng không được truy cập internet.</span><span lang="en">The model can write and run Python. It has no internet access.</span></li>
+    <li><span lang="vi">Bạn có thể chọn một mô hình chúng tôi gợi ý hoặc đề nghị chúng tôi bổ sung mô hình nguồn mở khác. Bạn dùng nguyên bản hoặc tự huấn luyện thêm đều được.</span><span lang="en">Start from one of our recommended models, or ask us to add another open one. Use it as it is, or train it yourself.</span></li>
+    <li><span lang="vi">Thời gian làm bài dự kiến là 6–8 giờ, trong vòng 7 ngày.</span><span lang="en">Plan about 6–8 hours of work within seven days.</span></li>
+  </ul>
+  <p class="dim"><span lang="vi">Bài kiểm tra được cố ý thiết kế khó. Giải đúng một nửa đã là kết quả rất tốt.</span><span lang="en">The test is hard on purpose. A solution that solves half of it is a very good one.</span></p>
+</section>
+
+<section>
+  <h2><span lang="vi">Cách tham gia</span><span lang="en">How it works</span></h2>
+  <ol class="steps">
+    <li><h3><span lang="vi">Đăng ký</span><span lang="en">Apply</span></h3><p lang="vi">Điền biểu mẫu bên dưới. Chúng tôi gửi liên kết cá nhân đến email của bạn. Thời hạn 7 ngày bắt đầu từ lúc này.</p><p lang="en">Fill in the form below. We send a personal link to your email address. Your seven days start at this moment.</p></li>
+    <li><h3><span lang="vi">Đọc đề bài</span><span lang="en">Read the statement</span></h3><p lang="vi">Trang cá nhân có đầy đủ đề bài, thể lệ và bộ công cụ kèm 18 bài luyện tập.</p><p lang="en">Your personal page has the full problem statement, the rules, and a kit with 18 practice cases.</p></li>
+    <li><h3><span lang="vi">Nộp bài</span><span lang="en">Submit</span></h3><p lang="vi">Tải lên cấu hình, báo cáo và trọng số nếu bạn đã huấn luyện. Bạn được nộp tối đa hai lần, chúng tôi lấy điểm cao hơn.</p><p lang="en">Upload your configuration, your report, and your weights if you trained the model. You can submit at most twice. The better score counts.</p></li>
+    <li><h3><span lang="vi">Nhận kết quả</span><span lang="en">Get your result</span></h3><p lang="vi">Hệ thống tự động chấm bài trên máy NVIDIA DGX Spark của chúng tôi, mỗi lượt tối đa một giờ cộng thời gian chờ. Bạn nhận điểm qua email.</p><p lang="en">Our NVIDIA DGX Spark grades every entry automatically. One run takes up to an hour, plus the time in the queue. You get the score by email.</p></li>
+  </ol>
+</section>
+
+<section id="apply">
+  <h2><span lang="vi">Đăng ký tham gia</span><span lang="en">Apply</span></h2>
+  <p id="closes" class="dim" hidden></p>
+  <div id="notice" class="note" role="status"><p><span lang="vi">Đang kết nối với máy chủ…</span><span lang="en">Connecting to the server…</span></p></div>
+  <form id="form" novalidate hidden>
+    <div class="fields">
+      <label class="f"><span lang="vi">Họ và tên</span><span lang="en">Full name</span><input type="text" name="name" autocomplete="name" maxlength="80" required></label>
+      <label class="f">Email<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+      <label class="f"><span lang="vi">Số điện thoại</span><span lang="en">Phone</span> <small><span lang="vi">(không bắt buộc)</span><span lang="en">(optional)</span></small><input type="tel" name="phone" autocomplete="tel" maxlength="30"></label>
+      <label class="f"><span lang="vi">Vị trí ứng tuyển</span><span lang="en">Role</span><select name="role" required><option value=""></option></select></label>
+      <label class="f"><span lang="vi">Nơi làm việc hoặc trường học</span><span lang="en">Employer or university</span> <small><span lang="vi">(không bắt buộc)</span><span lang="en">(optional)</span></small><input type="text" name="organisation" autocomplete="organization" maxlength="120"></label>
+      <label class="f"><span lang="vi">CV, GitHub hoặc LinkedIn</span><span lang="en">CV, GitHub or LinkedIn</span> <small><span lang="vi">(không bắt buộc)</span><span lang="en">(optional)</span></small><input type="url" name="profile" placeholder="https://" maxlength="300"></label>
+      <label class="f wide"><span lang="vi">Biệt danh trên bảng xếp hạng</span><span lang="en">Nickname for the leaderboard</span><input type="text" name="nickname" autocomplete="off" maxlength="24" required><span class="hint"><span lang="vi">Bảng xếp hạng công khai chỉ hiển thị biệt danh, mô hình nguồn và điểm, không hiển thị tên thật hay email.</span><span lang="en">The public leaderboard shows only your nickname, base model and scores, never your real name or email.</span></span></label>
+      <label class="trap" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      <div class="wide"><label class="check"><input type="checkbox" name="consent" required><span><span lang="vi">Tôi đồng ý để FPT dùng thông tin và tệp tôi gửi để tổ chức thử thách này và liên hệ với tôi về hồ sơ ứng tuyển. Dữ liệu được xóa sau <span data-months>12</span> tháng, hoặc sớm hơn nếu tôi yêu cầu.</span><span lang="en">I agree that FPT uses my details and files to run this challenge and to contact me about my application. The data are deleted after <span data-months>12</span> months, or earlier if I ask.</span></span></label></div>
+    </div>
+    <button class="main" type="submit"><span lang="vi">Gửi đăng ký</span><span lang="en">Send application</span></button>
+    <p id="problem" class="err" role="alert" hidden></p>
+  </form>
+  <div id="done" class="note" role="status" tabindex="-1" hidden></div>
+  <details id="again" hidden><summary><span lang="vi">Gửi lại liên kết</span><span lang="en">Send my link again</span></summary>
+    <form id="resend" novalidate><p class="dim small"><span lang="vi">Nếu email này đã đăng ký, chúng tôi sẽ gửi lại liên kết. Thời hạn không thay đổi.</span><span lang="en">If this address has applied, we send the link again. The deadline stays the same.</span></p>
+      <div class="row"><label class="f">Email<input type="email" name="email" autocomplete="email" maxlength="254" required></label><button class="plain" type="submit"><span lang="vi">Gửi lại</span><span lang="en">Send again</span></button></div>
+      <p id="sent" class="small" role="status"></p></form></details>
+</section>
+
+<section id="leaderboard">
+  <h2><span lang="vi">Bảng xếp hạng</span><span lang="en">Leaderboard</span></h2>
+  <p class="dim"><span lang="vi">Mỗi ứng viên được xếp hạng theo bài nộp có điểm cao nhất. Bài kiểm tra chỉ có 36 bài, vì vậy chênh lệch 10 điểm vẫn có thể là do ngẫu nhiên. Điểm số chỉ là một phần của buổi phỏng vấn kỹ thuật.</span><span lang="en">Each applicant is ranked by their best submission. The test has only 36 cases, so even a difference of 10 points can be chance. The score is one part of the technical interview.</span></p>
+  <div id="board"></div>
+</section>
+</main>
+<footer><div class="wrap"><p id="contact"></p><p><span lang="vi">Nhóm FPT Sovereign LLM</span><span lang="en">FPT Sovereign LLM team</span></p></div></footer>
+<noscript><div class="wrap"><p>Trang này cần JavaScript. This page needs JavaScript.</p></div></noscript>
+</body>
+</html>

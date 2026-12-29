@@ -69,7 +69,7 @@ function paint(){
 }
 function paintStatus(){
   const left=me.deadline-Date.now()/1000-skew;
-  fill($('#status'),el('div',{},T('Hạn nộp bài','Deadline'),el('b',{},left>0?T('Còn ','')+span(left)+T('',' left'):T('Đã hết hạn','Expired')),el('span',{class:'dim small'},when(me.deadline))),el('div',{},T('Số lượt đã dùng','Submissions used'),el('b',{},T(`${me.used} trên ${me.allowed}`,`${me.used} of ${me.allowed}`)),el('span',{class:'dim small'},T('Chúng tôi lấy điểm cao hơn','The better score counts'))),el('div',{},T('Mã hồ sơ','Application ID'),el('b',{},me.code),el('span',{class:'dim small'},me.role+' · '+me.nickname)));
+  fill($('#status'),el('div',{},T('Hạn nộp bài','Deadline'),el('b',{},left>0?T('Còn ','')+span(left)+T('',' left'):T('Đã hết hạn','Expired')),el('span',{class:'dim small'},when(me.deadline))),el('div',{},T('Số lượt đã dùng','Submissions used'),el('b',{},T(`${me.used} trên ${me.allowed}`,`${me.used} of ${me.allowed}`)),el('span',{class:'dim small'},T('Chúng tôi lấy điểm cao nhất','Your best score counts'))),el('div',{},T('Mã hồ sơ','Application ID'),el('b',{},me.code),el('span',{class:'dim small'},me.role+' · '+me.nickname)));
 }
 async function refresh(quiet){
   const old=me&&JSON.stringify({...me,now:0});

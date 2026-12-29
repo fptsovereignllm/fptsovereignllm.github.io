@@ -85,6 +85,6 @@ $('#kit').onclick=async()=>{const n=$('#kit-note'); n.textContent=''; try{const 
 $$('[data-doc]').forEach(b=>b.onclick=()=>show(b.dataset.doc)); $$('[data-to]').forEach(a=>a.onclick=e=>{e.preventDefault();$('#'+a.dataset.to).scrollIntoView()});
 addEventListener('beforeunload',e=>{if(Object.keys(jobs).length)e.preventDefault()}); addEventListener('hashchange',()=>location.reload()); document.addEventListener('lang',paint);
 if(API==null){gate=()=>T('Máy chủ của thử thách chưa hoạt động.','The challenge server is not running yet.');paint()}
-else if(!token){gate=()=>T('Vui lòng mở đúng liên kết đầy đủ trong email.','Please open the full link from your email.');paint()}
+else if(!token){gate=()=>T('Vui lòng mở trang chủ và dán mã cá nhân trong email.','Please open the home page and paste the personal code from your email.');paint()}
 else refresh().then(()=>me&&show('rules'));
 setInterval(()=>{if(me&&!document.hidden&&!Object.keys(jobs).length&&!sending)refresh(true)},20000);

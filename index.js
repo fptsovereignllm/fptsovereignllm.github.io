@@ -4,11 +4,11 @@ let info=null, board=null, state='wait', sentTo='', testLink='', fail=null;
 
 function paint(){
   const n=$('#notice'), open=state==='open'&&!sentTo; $('#form').hidden=!open; $('#again').hidden=state!=='open'&&state!=='closed'; $('#done').hidden=!sentTo; n.hidden=state==='open'&&!TEST;
-  fill(n,el('p',{},{open:T('Chế độ thử nghiệm: chỉ người có liên kết thử này mới đăng ký được.','Test mode: only people with this test link can apply.'),wait:T('Đang kết nối với máy chủ…','Connecting to the server…'),soon:T('Cổng đăng ký sẽ sớm được mở tại trang này.','Applications will open on this page soon.'),closed:T('Đã hết hạn đăng ký. Nếu đã có liên kết cá nhân, bạn vẫn dùng được đến hết thời hạn của liên kết.','Applications are closed. If you already have a personal link, it keeps working until its own deadline.'),down:T('Hiện không kết nối được với máy chủ đăng ký. Vui lòng tải lại trang sau ít phút.','The application server cannot be reached right now. Please reload this page in a few minutes.')}[state]||''));
+  fill(n,el('p',{},{open:T('Chế độ thử nghiệm: chỉ người có liên kết thử này mới đăng ký được.','Test mode: only people with this test link can apply.'),wait:T('Đang kết nối với máy chủ…','Connecting to the server…'),soon:T('Cổng đăng ký sẽ sớm được mở tại trang này.','Applications will open on this page soon.'),closed:T('Đã hết hạn đăng ký. Nếu đã có mã cá nhân, bạn vẫn dùng được đến hết thời hạn của mã.','Applications are closed. If you already have a personal code, it keeps working until its own deadline.'),down:T('Hiện không kết nối được với máy chủ đăng ký. Vui lòng tải lại trang sau ít phút.','The application server cannot be reached right now. Please reload this page in a few minutes.')}[state]||''));
   const c=$('#closes'); c.hidden=!(info&&info.closes&&state==='open'); if(!c.hidden)c.textContent=T('Hạn đăng ký: ','Apply by: ')+when(Date.parse(info.closes+'+07:00')/1000);
   $('#contact').textContent=info&&info.contact?T('Câu hỏi xin gửi về ','Questions? Write to ')+info.contact:'';
   if(sentTo){
-    fill($('#done'),el('p',{},el('strong',{},T('Đã nhận đăng ký.','We have your application.'))),el('p',{},T(`Chúng tôi đang gửi liên kết cá nhân đến ${sentTo}. Nếu sau 10 phút chưa thấy email, hãy kiểm tra thư rác hoặc dùng mục "Gửi lại liên kết".`,`We are sending your personal link to ${sentTo}. If nothing arrives within ten minutes, check your spam folder or use "Send my link again".`)),
+    fill($('#done'),el('p',{},el('strong',{},T('Đã nhận đăng ký.','We have your application.'))),el('p',{},T(`Chúng tôi đang gửi mã cá nhân đến ${sentTo}. Nếu sau 10 phút chưa thấy email, hãy kiểm tra thư rác hoặc dùng mục "Gửi lại mã cá nhân".`,`We are sending your personal code to ${sentTo}. If nothing arrives within ten minutes, check your spam folder or use "Send my code again".`)),
       testLink&&el('p',{},T('Chế độ thử nghiệm: hệ thống có thể chưa gửi được email, nên bạn mở trang cá nhân ngay tại đây: ','Test mode: emails may not be set up yet, so you can open your page right here: '),el('a',{href:testLink},T('mở trang cá nhân','open your personal page'))));
   }
   const s=$('[name=role]'); s.options[0].textContent=T('Chọn vị trí','Choose a role'); paintBoard();
@@ -38,10 +38,14 @@ async function submit(ev){
 }
 async function resend(ev){
   ev.preventDefault(); const f=ev.target, b=$('button',f); mark(f); $('#sent').textContent=''; b.disabled=true;
-  try{await call('POST','resend',{body:{email:f.elements.email.value}}); $('#sent').textContent=T('Nếu email này đã đăng ký, liên kết sẽ đến trong vài phút.','If this address has applied, the link arrives in a few minutes.')}
+  try{await call('POST','resend',{body:{email:f.elements.email.value}}); $('#sent').textContent=T('Nếu email này đã đăng ký, mã sẽ đến trong vài phút.','If this address has applied, the code arrives in a few minutes.')}
   catch(e){mark(f,e.data&&e.data.field,message(e))} finally{b.disabled=false}
 }
 
+function enter(ev){
+  ev.preventDefault(); const f=ev.target.elements.code, w=$('#wrong'), code=f.value.replace(/\s/g,'').split('#').pop(), ok=/^[A-Za-z0-9_-]{20,80}$/.test(code); w.hidden=ok; f.toggleAttribute('aria-invalid',!ok);
+  if(ok)location.href='entry.html#'+code; else{w.textContent=T('Mã này chưa đầy đủ. Vui lòng sao chép toàn bộ mã trong email.','This code is not complete. Please copy the whole code from the email.');f.focus()}
+}
 async function load(){
   if(API==null||window.PORTAL.testing&&!TEST){state='soon';return paint()}
   try{info=await call('GET','info')}catch{state='down';return paint()}
@@ -49,4 +53,4 @@ async function load(){
   $('#leaderboard').hidden=!info.leaderboard; paint(); if(info.leaderboard)refresh();
 }
 async function refresh(){try{board=await call('GET','leaderboard');paintBoard()}catch{} setTimeout(refresh,60000)}
-document.addEventListener('lang',paint); $('#form').addEventListener('submit',submit); $('#resend').addEventListener('submit',resend); load();
+document.addEventListener('lang',paint); $('#form').addEventListener('submit',submit); $('#resend').addEventListener('submit',resend); $('#enter').addEventListener('submit',enter); load();

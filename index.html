@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="style.css?v=2">
 <script src="config.js?v=5"></script>
 <script src="common.js?v=3"></script>
-<script src="index.js?v=4" defer></script>
+<script src="index.js?v=5" defer></script>
 </head>
 <body>
 <header><div class="wrap">
@@ -42,6 +42,13 @@
   </figure>
 </section>
 
+<section id="open">
+  <h2><span lang="vi">Đã đăng ký? Mở trang cá nhân</span><span lang="en">Already applied? Open your page</span></h2>
+  <form id="enter" novalidate><p class="dim small"><span lang="vi">Dán mã cá nhân trong email của chúng tôi. Bạn cũng có thể dán liên kết cá nhân.</span><span lang="en">Paste the personal code from our email. A personal link works too.</span></p>
+    <div class="row"><label class="f"><span lang="vi">Mã cá nhân</span><span lang="en">Personal code</span><input type="text" name="code" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" required></label><button class="main" type="submit"><span lang="vi">Mở trang</span><span lang="en">Open</span></button></div>
+    <p id="wrong" class="err" role="alert" hidden></p></form>
+</section>
+
 <section>
   <h2><span lang="vi">Mô hình phải làm gì</span><span lang="en">What the model has to do</span></h2>
   <div class="three">
@@ -64,7 +71,7 @@
 <section>
   <h2><span lang="vi">Cách tham gia</span><span lang="en">How it works</span></h2>
   <ol class="steps">
-    <li><h3><span lang="vi">Đăng ký</span><span lang="en">Apply</span></h3><p lang="vi">Điền biểu mẫu bên dưới. Chúng tôi gửi liên kết cá nhân đến email của bạn. Thời hạn 7 ngày bắt đầu từ lúc này.</p><p lang="en">Fill in the form below. We send a personal link to your email address. Your seven days start at this moment.</p></li>
+    <li><h3><span lang="vi">Đăng ký</span><span lang="en">Apply</span></h3><p lang="vi">Điền biểu mẫu bên dưới. Chúng tôi gửi mã cá nhân đến email của bạn. Thời hạn 7 ngày bắt đầu từ lúc này.</p><p lang="en">Fill in the form below. We send a personal code to your email address. Your seven days start at this moment.</p></li>
     <li><h3><span lang="vi">Đọc đề bài</span><span lang="en">Read the statement</span></h3><p lang="vi">Trang cá nhân có đầy đủ đề bài, thể lệ và bộ công cụ kèm 18 bài luyện tập.</p><p lang="en">Your personal page has the full problem statement, the rules, and a kit with 18 practice cases.</p></li>
     <li><h3><span lang="vi">Nộp bài</span><span lang="en">Submit</span></h3><p lang="vi">Tải lên cấu hình, báo cáo và trọng số nếu bạn đã huấn luyện. Bạn được nộp tối đa 5 lần, chúng tôi lấy điểm cao nhất.</p><p lang="en">Upload your configuration, your report, and your weights if you trained the model. You can submit up to 5 entries. Your best score counts.</p></li>
     <li><h3><span lang="vi">Nhận kết quả</span><span lang="en">Get your result</span></h3><p lang="vi">Hệ thống tự động chấm bài trên máy NVIDIA DGX Spark của chúng tôi, mỗi lượt tối đa một giờ cộng thời gian chờ. Bạn nhận điểm qua email, và điểm cao nhất của bạn được đưa lên bảng xếp hạng công khai.</p><p lang="en">Our NVIDIA DGX Spark grades every entry automatically. One run takes up to an hour, plus the time in the queue. You get the score by email, and your best one goes on the public leaderboard.</p></li>
@@ -93,8 +100,8 @@
     <p id="problem" class="err" role="alert" hidden></p>
   </form>
   <div id="done" class="note" role="status" tabindex="-1" hidden></div>
-  <details id="again" hidden><summary><span lang="vi">Gửi lại liên kết</span><span lang="en">Send my link again</span></summary>
-    <form id="resend" novalidate><p class="dim small"><span lang="vi">Nếu email này đã đăng ký, chúng tôi sẽ gửi lại liên kết. Thời hạn không thay đổi.</span><span lang="en">If this address has applied, we send the link again. The deadline stays the same.</span></p>
+  <details id="again" hidden><summary><span lang="vi">Gửi lại mã cá nhân</span><span lang="en">Send my code again</span></summary>
+    <form id="resend" novalidate><p class="dim small"><span lang="vi">Nếu email này đã đăng ký, chúng tôi sẽ gửi lại mã cá nhân. Thời hạn không thay đổi.</span><span lang="en">If this address has applied, we send the code again. The deadline stays the same.</span></p>
       <div class="row"><label class="f">Email<input type="email" name="email" autocomplete="email" maxlength="254" required></label><button class="plain" type="submit"><span lang="vi">Gửi lại</span><span lang="en">Send again</span></button></div>
       <p id="sent" class="small" role="status"></p></form></details>
 </section>

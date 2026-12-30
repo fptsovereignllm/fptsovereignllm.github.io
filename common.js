@@ -29,5 +29,6 @@ const day=(t,year)=>new Date(t*1000).toLocaleDateString(T('vi-VN','en-GB'),{...z
 const when=t=>{const h=new Date(t*1000).toLocaleTimeString('en-GB',{...zone,hour:'2-digit',minute:'2-digit'}); return T(`${h} ngày ${day(t,1)} (giờ Việt Nam)`,`${day(t,1)}, ${h} (Vietnam time)`)};
 const pct=x=>x==null?'':Math.round(100*x)+'%';
 const points=x=>x==null?'':x.toLocaleString(T('vi-VN','en-GB'),{minimumFractionDigits:1,maximumFractionDigits:1});
+const spread=r=>r.runs>1&&r.sd!=null?el('span',{class:'sd'},' ± '+points(r.sd)):'';      /* standard deviation between the runs of an entry */
 const model=b=>(b||'').split('/').pop().replace(/^NVIDIA-Nemotron-Labs-/,'').replace(/-BF16$/,'');
 const bytes=n=>n<1e3?n+' B':n<1e6?(n/1e3).toFixed(1)+' KB':n<1e9?(n/1e6).toFixed(1)+' MB':(n/1e9).toFixed(2)+' GB';

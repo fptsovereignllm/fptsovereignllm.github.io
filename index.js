@@ -17,9 +17,10 @@ function paint(){
 function paintBoard(){
   const b=$('#board'), rows=board?[...board.rows,...board.references.map(r=>({...r,ref:true}))].sort((x,y)=>y.score-x.score):[]; 
   if(!rows.length){fill(b,el('p',{},state==='wait'?T('Đang tải…','Loading…'):T('Chưa có bài nào được chấm. Kết quả sẽ xuất hiện tại đây.','No entry has been graded yet. Results will appear here.')));return}
-  const head=[['#'],[T('Biệt danh','Nickname')],[T('Điểm','Score'),1],[T('Lập trình','Coding'),1],[T('Toán','Math'),1],[T('Công cụ','Tool use'),1],[T('Mô hình nguồn','Base model')],[T('Chấm ngày','Graded')]];
+  const several=board.rows.some(r=>r.runs>1), head=[['#'],[T('Biệt danh','Nickname')],[T('Điểm','Score'),1],[T('Lập trình','Coding'),1],[T('Toán','Math'),1],[T('Công cụ','Tool use'),1],...(several?[[T('Số lượt chấm','Runs'),1]]:[]),[T('Mô hình nguồn','Base model')],[T('Chấm ngày','Graded')]];
   fill(b,el('div',{class:'scroll',tabindex:0,role:'region','aria-label':T('Bảng xếp hạng','Leaderboard')},el('table',{},el('thead',{},el('tr',{},...head.map(([t,n])=>el('th',{class:n&&'num',scope:'col'},t)))),el('tbody',{},...rows.map(r=>el('tr',{class:r.ref&&'ref'},
-    el('td',{},r.ref?'–':String(r.rank)),el('td',{},r.ref?T(r.name_vi||r.name,r.name):r.nickname),el('td',{class:'num score'},points(r.score)),el('td',{class:'num'},pct(r.code)),el('td',{class:'num'},pct(r.math)),el('td',{class:'num'},pct(r.agent)),el('td',{},model(r.base)+(r.weights==='custom'?T(' (đã huấn luyện)',' (trained)'):'')),el('td',{},r.graded?day(r.graded):'')))))),
+    el('td',{},r.ref?'–':String(r.rank)),el('td',{},r.ref?T(r.name_vi||r.name,r.name):r.nickname),el('td',{class:'num score'},points(r.score),spread(r)),el('td',{class:'num'},pct(r.code)),el('td',{class:'num'},pct(r.math)),el('td',{class:'num'},pct(r.agent)),...(several?[el('td',{class:'num'},String(r.runs||''))]:[]),el('td',{},model(r.base)+(r.weights==='custom'?T(' (đã huấn luyện)',' (trained)'):'')),el('td',{},r.graded?day(r.graded):'')))))),
+    several?el('p',{class:'dim small'},T('Điểm là trung bình của các lượt chấm trên cùng 36 bài kiểm tra. Số sau dấu ± là độ lệch chuẩn giữa các lượt chấm.','The score is the average of the runs on the same 36 cases. The number after ± is the standard deviation between these runs.')):'',
     board.waiting?el('p',{class:'dim small'},T(`${board.waiting} bài nộp đang chờ hoặc đang được chấm.`,`${board.waiting} ${board.waiting===1?'submission is':'submissions are'} waiting or being graded.`)):'');
 }
 

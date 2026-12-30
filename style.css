@@ -85,7 +85,7 @@ table{border-collapse:collapse;width:100%;font-size:.95rem}
 th,td{padding:10px 14px 10px 0;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:.88rem;color:var(--dim);font-weight:600;white-space:nowrap}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-td.score{font-weight:700}
+td.score{font-weight:700;white-space:nowrap}.sd{font-weight:400;font-size:.85em;color:var(--dim)}
 tr.ref td{color:var(--dim);background:var(--soft)}
 tr.ref td:first-child{padding-left:8px}
 

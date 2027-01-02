@@ -11,7 +11,7 @@ function paint(){
     fill($('#done'),el('p',{},el('strong',{},T('Đã nhận đăng ký.','We have your application.'))),el('p',{},T(`Chúng tôi đang gửi mã cá nhân đến ${sentTo}. Nếu sau 10 phút chưa thấy email, hãy kiểm tra thư rác hoặc dùng mục "Gửi lại mã cá nhân".`,`We are sending your personal code to ${sentTo}. If nothing arrives within ten minutes, check your spam folder or use "Send my code again".`)),
       testLink&&el('p',{},T('Chế độ thử nghiệm: hệ thống có thể chưa gửi được email, nên bạn mở trang cá nhân ngay tại đây: ','Test mode: emails may not be set up yet, so you can open your page right here: '),el('a',{href:testLink},T('mở trang cá nhân','open your personal page'))));
   }
-  const s=$('[name=role]'); s.options[0].textContent=T('Chọn vị trí','Choose a role'); paintBoard(); paintFinals(); paintCases();
+  const s=$('[name=role]'); s.options[0].textContent=T('Chọn vị trí','Choose a role'); paintBoard(); paintFinals(); paintCases(); paintPrivate();
 }
 
 function paintBoard(){
@@ -44,6 +44,22 @@ function paintCases(){
     el('details',{open:open},el('summary',{},T('Xem dạng bảng','Show as a table')),el('div',{class:'scroll'},el('table',{},el('thead',{},el('tr',{},el('th',{scope:'col'},T('Bài kiểm tra','Test case')),el('th',{class:'num',scope:'col'},T('Tỷ lệ giải được','Solved')))),el('tbody',{},...d.rates.map((x,i)=>el('tr',{},el('td',{},String(i+1)),el('td',{class:'num'},points(x)+'%'))))))));
 }
 
+/* how often each of the 200 private cases was solved: sorted, colored by track, without case numbers */
+let drawnPrivate='';
+function paintPrivate(){
+  const d=board&&board.private, s=$('#private'), now=JSON.stringify([d,root.dataset.lang]); s.hidden=!d; if(!d||now===drawnPrivate)return; drawnPrivate=now;
+  const R=d.rates, N=R.length, K=[['code',T('Lập trình','Coding')],['math',T('Toán','Math')],['agent',T('Công cụ','Tool use')]], of=k=>R.filter(r=>r[0]===k).map(r=>r[1]), mean=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0, never=R.filter(r=>!r[1]).length, open=$('#spread details')?.open;
+  const bands=[[T('Chưa được giải','Never solved'),x=>!x],[T('Dưới 25%','Under 25%'),x=>x>0&&x<25],[T('25% đến dưới 50%','25% to under 50%'),x=>x>=25&&x<50],[T('50% đến dưới 75%','50% to under 75%'),x=>x>=50&&x<75],[T('Từ 75%','75% or more'),x=>x>=75]];
+  const cols=e=>{e.style.setProperty('--n',N); return e}, bars=R.map(([k,x],i)=>{const e=el('div',{class:'bin '+k},el('i',{class:'col'}),el('div',{class:'tip'+(i<N*.15?' left':i>N*.85?' right':'')},el('strong',{},points(x)+'%'),el('span',{},K.find(t=>t[0]===k)[1]))); e.style.setProperty('--h',x/100); return e});
+  fill($('#spread'),el('figure',{class:'hist many',role:'group','aria-label':T(`${N} bài kiểm tra riêng, từ ${points(R[0][1])}% xuống ${points(R[N-1][1])}% số lượt giải đúng`,`${N} private cases, from ${points(R[0][1])}% down to ${points(R[N-1][1])}% of runs solved`)},
+      el('div',{class:'tracks'},...K.map(([k,t])=>el('span',{class:k},T(`${t}, trung bình ${mean(of(k))}%`,`${t}, average ${mean(of(k))}%`)))),
+      el('div',{class:'plot'},...[100,75,50,25,0].map(y=>{const g=el('div',{class:'grid','aria-hidden':'true'},el('span',{},y+'%')); g.style.setProperty('--y',y/100); return g}),cols(el('div',{class:'bins','aria-hidden':'true'},...bars))),
+      el('div',{class:'lanes','aria-hidden':'true'},...K.map(([k,t])=>el('div',{class:k},el('span',{},t),cols(el('div',{},...R.flatMap((r,i)=>{if(r[0]!==k)return []; const e=el('i',{}); e.style.gridColumn=String(i+1); return [e]})))))),
+      el('figcaption',{},T('Các bài kiểm tra, từ được giải nhiều nhất đến ít nhất','Cases, from most to least solved'))),
+    el('p',{class:'dim small'},T(`Tính trên ${d.entries} bài nộp của tuần ${d.week}, mỗi bài được chấm ba lượt.`,`Based on the ${d.entries} entries of week ${d.week} with three runs each.`)+(never?T(` ${never} bài kiểm tra chưa được giải trong lượt nào.`,` ${never} ${never===1?'case was':'cases were'} never solved.`):'')),
+    el('details',{open:open},el('summary',{},T('Xem dạng bảng','Show as a table')),el('div',{class:'scroll'},el('table',{},el('thead',{},el('tr',{},el('th',{scope:'col'},T('Tỷ lệ giải được','Solved')),...K.map(([k,t])=>el('th',{class:'num',scope:'col'},t)))),el('tbody',{},...bands.map(([t,f])=>el('tr',{},el('td',{},t),...K.map(([k])=>el('td',{class:'num'},String(of(k).filter(f).length))))))))));
+}
+
 function mark(form,field,text){
   $$('.err',form).forEach(e=>e.id!=='problem'&&e.remove()); $$('[aria-invalid]',form).forEach(e=>{e.removeAttribute('aria-invalid');e.removeAttribute('aria-describedby')}); const p=$('#problem'); if(form.id==='form')p.hidden=true; if(!text)return;
   const f=field&&form.elements[field]; if(!f){if(form.id==='form'){p.textContent=text;p.hidden=false}else $('#sent').textContent=text;return}
@@ -73,5 +89,5 @@ async function load(){
   state=info.closed?'closed':'open'; const s=$('[name=role]'); s.append(...info.roles.map(r=>el('option',{value:r},r))); $$('[data-months]').forEach(e=>e.textContent=info.retention_months);
   $('#leaderboard').hidden=!info.leaderboard; paint(); if(info.leaderboard)refresh();
 }
-async function refresh(){try{board=await call('GET','leaderboard');paintBoard();paintFinals();paintCases()}catch{} setTimeout(refresh,60000)}
+async function refresh(){try{board=await call('GET','leaderboard');paintBoard();paintFinals();paintCases();paintPrivate()}catch{} setTimeout(refresh,60000)}
 document.addEventListener('lang',paint); $('#form').addEventListener('submit',submit); $('#resend').addEventListener('submit',resend); $('#enter').addEventListener('submit',enter); load();

@@ -109,6 +109,21 @@ tr.ref td:first-child{padding-left:8px}
 #rates table{max-width:420px}
 @media (max-width:860px){.bin b,.no.odd{display:none}.col{border-radius:2px 2px 0 0}}
 
+/* solve rates of the 200 private cases */
+/* a little different from the colors of the tracks elsewhere, so that color-blind readers can tell them apart */
+.many .code{--c:#0b5cad}.many .math{--c:#d95f14}.many .agent{--c:#009c7d}
+@media (prefers-color-scheme:dark){.many .code{--c:#338ced}.many .math{--c:#e76624}.many .agent{--c:#00a888}}
+.tracks{display:flex;flex-wrap:wrap;gap:6px 22px;margin-bottom:22px;font-size:.92rem;color:var(--dim)}
+.tracks span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--c);margin-right:8px}
+.many .plot{padding-left:76px;margin-bottom:12px}.many .grid{left:76px}
+.many .bins,.lanes div div{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:1px}
+.many .col{max-width:none;background:var(--c);border-radius:1px 1px 0 0}.many .tip{bottom:calc(100%*var(--h,0) + 8px)}
+.many .bin:hover{background:var(--line)}
+.lanes{margin-bottom:12px}.lanes>div{position:relative;padding-left:76px;height:18px}.lanes div div{display:grid;height:10px}.lanes i{background:var(--c)}
+.lanes span{position:absolute;left:0;width:68px;text-align:right;font-size:.82rem;line-height:1;color:var(--dim);white-space:nowrap}
+#spread table{max-width:620px}
+@media (max-width:860px){.many .bins,.lanes div div{gap:0}}
+
 /* personal page */
 .status{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:28px 0 0}
 .status div{border-top:3px solid var(--accent);padding-top:10px}

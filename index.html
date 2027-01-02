@@ -11,10 +11,10 @@
 <meta property="og:description" content="How far can you take a model with fewer than 5 billion parameters? 36 hidden cases in coding, math and tool use, in Vietnamese and English.">
 <meta property="og:type" content="website">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script src="config.js?v=5"></script>
 <script src="common.js?v=4"></script>
-<script src="index.js?v=9" defer></script>
+<script src="index.js?v=10" defer></script>
 </head>
 <body>
 <header><div class="wrap">
@@ -122,6 +122,12 @@
   <h2><span lang="vi">Các bài kiểm tra công khai khó đến đâu?</span><span lang="en">How hard are the public cases?</span></h2>
   <p class="dim"><span lang="vi">Mỗi cột là một trong 36 bài kiểm tra. Chiều cao là tỷ lệ số lượt chấm giải đúng bài đó, tính trên tất cả bài nộp đã được chấm.</span><span lang="en">Each bar is one of the 36 cases. Its height is the share of runs that solved the case, across all graded submissions.</span></p>
   <div id="rates"></div>
+</section>
+
+<section id="private" hidden>
+  <h2><span lang="vi">Các bài kiểm tra riêng khó đến đâu?</span><span lang="en">How hard are the private cases?</span></h2>
+  <p class="dim"><span lang="vi">Mỗi cột là một trong 200 bài kiểm tra riêng, xếp từ bài được giải nhiều nhất đến ít nhất. Chiều cao là tỷ lệ số lượt chấm giải đúng bài đó trong vòng chung kết.</span><span lang="en">Each bar is one of the 200 private cases, sorted from most to least solved. Its height is the share of runs in the weekly final that solved the case.</span></p>
+  <div id="spread"></div>
 </section>
 </main>
 <footer><div class="wrap"><p id="contact"></p><p><span lang="vi">Nhóm FPT Sovereign LLM</span><span lang="en">FPT Sovereign LLM team</span></p></div></footer>

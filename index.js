@@ -11,7 +11,7 @@ function paint(){
     fill($('#done'),el('p',{},el('strong',{},T('Đã nhận đăng ký.','We have your application.'))),el('p',{},T(`Chúng tôi đang gửi mã cá nhân đến ${sentTo}. Nếu sau 10 phút chưa thấy email, hãy kiểm tra thư rác hoặc dùng mục "Gửi lại mã cá nhân".`,`We are sending your personal code to ${sentTo}. If nothing arrives within ten minutes, check your spam folder or use "Send my code again".`)),
       testLink&&el('p',{},T('Chế độ thử nghiệm: hệ thống có thể chưa gửi được email, nên bạn mở trang cá nhân ngay tại đây: ','Test mode: emails may not be set up yet, so you can open your page right here: '),el('a',{href:testLink},T('mở trang cá nhân','open your personal page'))));
   }
-  const s=$('[name=role]'); s.options[0].textContent=T('Chọn vị trí','Choose a role'); paintBoard(); paintCases();
+  const s=$('[name=role]'); s.options[0].textContent=T('Chọn vị trí','Choose a role'); paintBoard(); paintFinals(); paintCases();
 }
 
 function paintBoard(){
@@ -23,6 +23,14 @@ function paintBoard(){
     several?el('p',{class:'dim small'},T('Điểm là trung bình của ba lượt chấm trên cùng 36 bài kiểm tra. Số sau dấu ± là độ lệch chuẩn giữa các lượt chấm.','The score is the average of three runs on the same 36 cases. The number after ± is the standard deviation between these runs.')):'',
     el('p',{class:'dim small'},T(`Số bài nộp là số bài đã được chấm của mỗi ứng viên${info&&info.submissions?`, tối đa ${info.submissions}`:''}.`,`Attempts is the number of graded entries of each applicant${info&&info.submissions?`, at most ${info.submissions}`:''}.`)),
     board.waiting?el('p',{class:'dim small'},T(`${board.waiting} bài nộp đang chờ hoặc đang được chấm.`,`${board.waiting} ${board.waiting===1?'submission is':'submissions are'} waiting or being graded.`)):'');
+}
+
+/* weekly finals whose results are public */
+function paintFinals(){
+  const F=board&&board.finals||[]; $('#finals').hidden=!F.length;
+  fill($('#weeks'),...F.flatMap(f=>{const name=T(`Tuần ${f.week}`,`Week ${f.week}`)+`, ${day(f.date,1)}`, head=[['#'],[T('Biệt danh','Nickname')],[T('Điểm','Score'),1],[T('Lập trình','Coding'),1],[T('Toán','Math'),1],[T('Công cụ','Tool use'),1],[T('Điểm công khai','Public score'),1],[T('Mô hình nguồn','Base model')]];
+    return [el('h3',{},name),f.rows.length?el('div',{class:'scroll',tabindex:0,role:'region','aria-label':name},el('table',{},el('thead',{},el('tr',{},...head.map(([t,n])=>el('th',{class:n&&'num',scope:'col'},t)))),el('tbody',{},...f.rows.map(r=>el('tr',{},el('td',{},String(r.rank)),el('td',{},r.nickname),el('td',{class:'num score'},points(r.score)),...['code','math','agent'].map(k=>el('td',{class:'num'},pct(r[k]))),el('td',{class:'num'},points(r.public)),el('td',{class:'model'},model(r.base)+(r.weights==='custom'?T(' (đã huấn luyện)',' (trained)'):''))))))):'',
+      f.waiting?el('p',{class:'dim small'},T(`${f.waiting} bài nộp khác của tuần này đang được chấm, vì vậy thứ hạng còn có thể thay đổi.`,`${f.waiting} more ${f.waiting===1?'entry':'entries'} of this week ${f.waiting===1?'is':'are'} still being graded, so the ranks can change.`)):'']}));
 }
 
 /* how often each of the 36 public cases was solved */
@@ -65,5 +73,5 @@ async function load(){
   state=info.closed?'closed':'open'; const s=$('[name=role]'); s.append(...info.roles.map(r=>el('option',{value:r},r))); $$('[data-months]').forEach(e=>e.textContent=info.retention_months);
   $('#leaderboard').hidden=!info.leaderboard; paint(); if(info.leaderboard)refresh();
 }
-async function refresh(){try{board=await call('GET','leaderboard');paintBoard();paintCases()}catch{} setTimeout(refresh,60000)}
+async function refresh(){try{board=await call('GET','leaderboard');paintBoard();paintFinals();paintCases()}catch{} setTimeout(refresh,60000)}
 document.addEventListener('lang',paint); $('#form').addEventListener('submit',submit); $('#resend').addEventListener('submit',resend); $('#enter').addEventListener('submit',enter); load();

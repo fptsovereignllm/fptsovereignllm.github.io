@@ -11,10 +11,10 @@
 <meta property="og:description" content="How far can you take a model with fewer than 5 billion parameters? 36 hidden cases in coding, math and tool use, in Vietnamese and English.">
 <meta property="og:type" content="website">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script src="config.js?v=5"></script>
 <script src="common.js?v=4"></script>
-<script src="index.js?v=8" defer></script>
+<script src="index.js?v=9" defer></script>
 </head>
 <body>
 <header><div class="wrap">
@@ -110,6 +110,12 @@
   <h2><span lang="vi">Bảng xếp hạng công khai</span><span lang="en">Public leaderboard</span></h2>
   <p class="dim"><span lang="vi">Mỗi ứng viên được xếp hạng theo bài nộp có điểm cao nhất. Điểm ở đây tính trên 36 bài, vì vậy chênh lệch 10 điểm vẫn có thể là do ngẫu nhiên. Mỗi tuần, vào 00:00 thứ Bảy (giờ Việt Nam), 30 ứng viên dẫn đầu bảng xếp hạng công khai và chưa được mời sẽ được chấm trên 200 bài kiểm tra riêng, lấy điểm trung bình của 3 lần chạy. 5 người có kết quả tốt nhất được mời phỏng vấn.</span><span lang="en">Each applicant is ranked by their best submission. These scores come from 36 cases, so even a difference of 10 points can be chance. Every Saturday at 00:00 (Vietnam time), the 30 best applicants on the public leaderboard who have not been invited yet are tested on 200 private cases, and the average of three runs counts. The best 5 are invited to an interview.</span></p>
   <div id="board"></div>
+</section>
+
+<section id="finals" hidden>
+  <h2><span lang="vi">Kết quả vòng chung kết</span><span lang="en">Results of the weekly final</span></h2>
+  <p class="dim"><span lang="vi">Điểm trên 200 bài kiểm tra riêng, trung bình của ba lượt chấm. Bộ bài này lớn hơn nên kết quả ít phụ thuộc vào may rủi hơn bảng xếp hạng công khai.</span><span lang="en">Scores on the 200 private cases, averaged over three runs. This set is larger, so chance matters less here than on the public leaderboard.</span></p>
+  <div id="weeks"></div>
 </section>
 
 <section id="cases" hidden>

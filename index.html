@@ -11,10 +11,10 @@
 <meta property="og:description" content="How far can you take a model with fewer than 5 billion parameters? 36 hidden cases in coding, math and tool use, in Vietnamese and English.">
 <meta property="og:type" content="website">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script src="config.js?v=5"></script>
 <script src="common.js?v=4"></script>
-<script src="index.js?v=6" defer></script>
+<script src="index.js?v=7" defer></script>
 </head>
 <body>
 <header><div class="wrap">
@@ -110,6 +110,12 @@
   <h2><span lang="vi">Bảng xếp hạng công khai</span><span lang="en">Public leaderboard</span></h2>
   <p class="dim"><span lang="vi">Mỗi ứng viên được xếp hạng theo bài nộp có điểm cao nhất. Điểm ở đây tính trên 36 bài, vì vậy chênh lệch 10 điểm vẫn có thể là do ngẫu nhiên. Mỗi tuần, vào 00:00 thứ Bảy (giờ Việt Nam), 20 ứng viên dẫn đầu bảng xếp hạng công khai và chưa được mời sẽ được chấm trên 200 bài kiểm tra riêng, lấy điểm trung bình của 3 lần chạy. 5 người có kết quả tốt nhất được mời phỏng vấn.</span><span lang="en">Each applicant is ranked by their best submission. These scores come from 36 cases, so even a difference of 10 points can be chance. Every Saturday at 00:00 (Vietnam time), the 20 best applicants on the public leaderboard who have not been invited yet are tested on 200 private cases, and the average of three runs counts. The best 5 are invited to an interview.</span></p>
   <div id="board"></div>
+</section>
+
+<section id="cases" hidden>
+  <h2><span lang="vi">Các bài kiểm tra công khai khó đến đâu?</span><span lang="en">How hard are the public cases?</span></h2>
+  <p class="dim"><span lang="vi">Tỷ lệ giải được của một bài là tỷ lệ số lượt chấm mà bài đó được giải đúng. Biểu đồ đếm số bài theo tỷ lệ này.</span><span lang="en">The solve rate of a case is the share of runs in which it was solved. The chart counts the 36 cases by their solve rate.</span></p>
+  <div id="rates"></div>
 </section>
 </main>
 <footer><div class="wrap"><p id="contact"></p><p><span lang="vi">Nhóm FPT Sovereign LLM</span><span lang="en">FPT Sovereign LLM team</span></p></div></footer>

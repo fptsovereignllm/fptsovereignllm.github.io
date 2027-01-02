@@ -89,6 +89,22 @@ td.score{font-weight:700;white-space:nowrap}.sd{font-weight:400;font-size:.85em;
 tr.ref td{color:var(--dim);background:var(--soft)}
 tr.ref td:first-child{padding-left:8px}
 
+/* histogram of the solve rates */
+.hist{margin:24px 0 16px;max-width:760px}
+.bins{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;height:240px;border-bottom:1px solid var(--dim)}
+.bin{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+.bin b{text-align:center;font-size:.95rem;line-height:24px;font-variant-numeric:tabular-nums}
+.col{display:block;flex:none;height:calc((100% - 24px)*var(--h,0));background:var(--accent);border-radius:4px 4px 0 0}
+.bin:hover .col,.bin:focus-visible .col{filter:brightness(1.15)}
+.ticks{display:flex;justify-content:space-between;margin:6px 0 0;font-size:.85rem;color:var(--dim);font-variant-numeric:tabular-nums}
+.ticks span{width:0;display:flex;justify-content:center;white-space:nowrap}
+.hist figcaption{text-align:center;font-size:.9rem;color:var(--dim);margin-top:4px}
+.tip{display:none;position:absolute;z-index:1;bottom:calc(100% - 24px);left:50%;transform:translateX(-50%);width:max-content;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:.88rem;line-height:1.45;box-shadow:0 4px 14px rgb(0 0 0/.14);pointer-events:none}
+.tip.left{left:0;transform:none}.tip.right{left:auto;right:0;transform:none}
+.tip strong,.tip span{display:block}.tip span{color:var(--dim)}
+.bin:hover .tip,.bin:focus-visible .tip{display:block}
+.bins:hover .bin:not(:hover) .tip{display:none}
+
 /* personal page */
 .status{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:28px 0 0}
 .status div{border-top:3px solid var(--accent);padding-top:10px}

@@ -11,7 +11,7 @@ function paint(){
     fill($('#done'),el('p',{},el('strong',{},T('Đã nhận đăng ký.','We have your application.'))),el('p',{},T(`Chúng tôi đang gửi mã cá nhân đến ${sentTo}. Nếu sau 10 phút chưa thấy email, hãy kiểm tra thư rác hoặc dùng mục "Gửi lại mã cá nhân".`,`We are sending your personal code to ${sentTo}. If nothing arrives within ten minutes, check your spam folder or use "Send my code again".`)),
       testLink&&el('p',{},T('Chế độ thử nghiệm: hệ thống có thể chưa gửi được email, nên bạn mở trang cá nhân ngay tại đây: ','Test mode: emails may not be set up yet, so you can open your page right here: '),el('a',{href:testLink},T('mở trang cá nhân','open your personal page'))));
   }
-  const s=$('[name=role]'); s.options[0].textContent=T('Chọn vị trí','Choose a role'); paintBoard();
+  const s=$('[name=role]'); s.options[0].textContent=T('Chọn vị trí','Choose a role'); paintBoard(); paintCases();
 }
 
 function paintBoard(){
@@ -23,6 +23,18 @@ function paintBoard(){
     several?el('p',{class:'dim small'},T('Điểm là trung bình của ba lượt chấm trên cùng 36 bài kiểm tra. Số sau dấu ± là độ lệch chuẩn giữa các lượt chấm.','The score is the average of three runs on the same 36 cases. The number after ± is the standard deviation between these runs.')):'',
     el('p',{class:'dim small'},T(`Số bài nộp là số bài đã được chấm của mỗi ứng viên${info&&info.submissions?`, tối đa ${info.submissions}`:''}.`,`Attempts is the number of graded entries of each applicant${info&&info.submissions?`, at most ${info.submissions}`:''}.`)),
     board.waiting?el('p',{class:'dim small'},T(`${board.waiting} bài nộp đang chờ hoặc đang được chấm.`,`${board.waiting} ${board.waiting===1?'submission is':'submissions are'} waiting or being graded.`)):'');
+}
+
+/* histogram of the 36 public cases by solve rate */
+let drawn='';
+function paintCases(){
+  const d=board&&board.cases, s=$('#cases'), now=JSON.stringify([d,root.dataset.lang]); s.hidden=!d; if(!d||now===drawn)return; drawn=now;
+  const tracks=[['code',T('Lập trình','Coding')],['math',T('Toán','Math')],['agent',T('Công cụ','Tool use')]], sum=i=>tracks.reduce((n,[k])=>n+d.bins[k][i],0), all=[...Array(10).keys()].map(sum), top=Math.max(...all), range=i=>`${10*i}–${10*i+10}%`, cases=n=>T(`${n} bài`,`${n} ${n===1?'case':'cases'}`);
+  const bars=all.map((n,i)=>{const b=el('i',{class:'col'}); b.style.setProperty('--h',n/top);
+    return el('div',{class:'bin',tabindex:0,role:'img','aria-label':`${range(i)}: ${cases(n)}. `+tracks.map(([k,t])=>`${t} ${d.bins[k][i]}`).join(', ')},el('b',{},n?String(n):''),b,el('div',{class:'tip'+(i<2?' left':i>7?' right':'')},el('strong',{},cases(n)),el('span',{},T('giải được trong ','solved in ')+range(i)+T(' số lượt',' of runs')),...tracks.map(([k,t])=>el('span',{},`${t}: ${d.bins[k][i]}`))))});
+  fill($('#rates'),el('figure',{class:'hist'},el('div',{class:'bins'},...bars),el('div',{class:'ticks','aria-hidden':'true'},...[...Array(11).keys()].map(i=>el('span',{},String(10*i)))),el('figcaption',{},T('Tỷ lệ giải được (% số lượt chấm)','Solve rate (% of runs)'))),
+    el('p',{class:'dim small'},T(`Tính trên ${d.runs} lượt chấm của bài tốt nhất của ${d.applicants} ứng viên.`,`Based on ${d.runs} runs: the best entry of each of ${d.applicants} applicants.`)+(d.never?T(` ${d.never} bài chưa được giải trong lượt nào.`,` ${d.never} ${d.never===1?'case was':'cases were'} not solved in any of them.`):'')),
+    el('details',{},el('summary',{},T('Xem số liệu theo nhóm bài','Show the numbers by track')),el('div',{class:'scroll'},el('table',{},el('thead',{},el('tr',{},el('th',{scope:'col'},T('Tỷ lệ giải được','Solve rate')),...tracks.map(([,t])=>el('th',{class:'num',scope:'col'},t)),el('th',{class:'num',scope:'col'},T('Tất cả','All')))),el('tbody',{},...all.map((n,i)=>el('tr',{},el('td',{},range(i)),...tracks.map(([k])=>el('td',{class:'num'},String(d.bins[k][i]))),el('td',{class:'num score'},String(n)))))))));
 }
 
 function mark(form,field,text){
@@ -54,5 +66,5 @@ async function load(){
   state=info.closed?'closed':'open'; const s=$('[name=role]'); s.append(...info.roles.map(r=>el('option',{value:r},r))); $$('[data-months]').forEach(e=>e.textContent=info.retention_months);
   $('#leaderboard').hidden=!info.leaderboard; paint(); if(info.leaderboard)refresh();
 }
-async function refresh(){try{board=await call('GET','leaderboard');paintBoard()}catch{} setTimeout(refresh,60000)}
+async function refresh(){try{board=await call('GET','leaderboard');paintBoard();paintCases()}catch{} setTimeout(refresh,60000)}
 document.addEventListener('lang',paint); $('#form').addEventListener('submit',submit); $('#resend').addEventListener('submit',resend); $('#enter').addEventListener('submit',enter); load();

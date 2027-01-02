@@ -25,16 +25,15 @@ function paintBoard(){
     board.waiting?el('p',{class:'dim small'},T(`${board.waiting} bài nộp đang chờ hoặc đang được chấm.`,`${board.waiting} ${board.waiting===1?'submission is':'submissions are'} waiting or being graded.`)):'');
 }
 
-/* histogram of the 36 public cases by solve rate */
+/* how often each of the 36 public cases was solved */
 let drawn='';
 function paintCases(){
-  const d=board&&board.cases, s=$('#cases'), now=JSON.stringify([d,root.dataset.lang]); s.hidden=!d; if(!d||now===drawn)return; drawn=now;
-  const tracks=[['code',T('Lập trình','Coding')],['math',T('Toán','Math')],['agent',T('Công cụ','Tool use')]], sum=i=>tracks.reduce((n,[k])=>n+d.bins[k][i],0), all=[...Array(10).keys()].map(sum), top=Math.max(...all), range=i=>`${10*i}–${10*i+10}%`, cases=n=>T(`${n} bài`,`${n} ${n===1?'case':'cases'}`);
-  const bars=all.map((n,i)=>{const b=el('i',{class:'col'}); b.style.setProperty('--h',n/top);
-    return el('div',{class:'bin',tabindex:0,role:'img','aria-label':`${range(i)}: ${cases(n)}. `+tracks.map(([k,t])=>`${t} ${d.bins[k][i]}`).join(', ')},el('b',{},n?String(n):''),b,el('div',{class:'tip'+(i<2?' left':i>7?' right':'')},el('strong',{},cases(n)),el('span',{},T('giải được trong ','solved in ')+range(i)+T(' số lượt',' of runs')),...tracks.map(([k,t])=>el('span',{},`${t}: ${d.bins[k][i]}`))))});
-  fill($('#rates'),el('figure',{class:'hist'},el('div',{class:'bins'},...bars),el('div',{class:'ticks','aria-hidden':'true'},...[...Array(11).keys()].map(i=>el('span',{},String(10*i)))),el('figcaption',{},T('Tỷ lệ giải được (% số lượt chấm)','Solve rate (% of runs)'))),
-    el('p',{class:'dim small'},T(`Tính trên ${d.runs} lượt chấm của bài tốt nhất của ${d.applicants} ứng viên.`,`Based on ${d.runs} runs: the best entry of each of ${d.applicants} applicants.`)+(d.never?T(` ${d.never} bài chưa được giải trong lượt nào.`,` ${d.never} ${d.never===1?'case was':'cases were'} not solved in any of them.`):'')),
-    el('details',{},el('summary',{},T('Xem số liệu theo nhóm bài','Show the numbers by track')),el('div',{class:'scroll'},el('table',{},el('thead',{},el('tr',{},el('th',{scope:'col'},T('Tỷ lệ giải được','Solve rate')),...tracks.map(([,t])=>el('th',{class:'num',scope:'col'},t)),el('th',{class:'num',scope:'col'},T('Tất cả','All')))),el('tbody',{},...all.map((n,i)=>el('tr',{},el('td',{},range(i)),...tracks.map(([k])=>el('td',{class:'num'},String(d.bins[k][i]))),el('td',{class:'num score'},String(n)))))))));
+  const d=board&&board.cases&&board.cases.rates&&board.cases, s=$('#cases'), now=JSON.stringify([d,root.dataset.lang]); s.hidden=!d; if(!d||now===drawn)return; drawn=now;
+  const whole=x=>x>0&&x<.5?'<1':String(Math.round(x)), name=i=>T(`Bài ${i+1}`,`Case ${i+1}`), open=$('#rates details')?.open, never=d.rates.filter(x=>!x).length;
+  const bars=d.rates.map((x,i)=>{const b=el('i',{class:'col'}), e=el('div',{class:'bin',tabindex:0,role:'img','aria-label':`${name(i)}: ${points(x)}%`},el('b',{},whole(x)),b,el('span',{class:'no'+((i+1)%5&&i?' odd':'')},String(i+1)),el('div',{class:'tip'+(i<6?' left':i>29?' right':'')},el('strong',{},points(x)+'%'),el('span',{},name(i)))); e.style.setProperty('--h',x/100); return e});
+  fill($('#rates'),el('figure',{class:'hist'},el('div',{class:'plot'},...[100,75,50,25,0].map(y=>{const g=el('div',{class:'grid','aria-hidden':'true'},el('span',{},y+'%')); g.style.setProperty('--y',y/100); return g}),el('div',{class:'bins'},...bars)),el('figcaption',{},T('Bài kiểm tra','Test case'))),
+    el('p',{class:'dim small'},T(`Tính trên ${d.submissions} bài nộp, mỗi bài được chấm ba lượt.`,`Based on ${d.submissions} submissions with three runs each.`)+(never?T(` ${never} bài kiểm tra chưa được giải trong lượt nào.`,` ${never} ${never===1?'case has':'cases have'} never been solved.`):'')),
+    el('details',{open:open},el('summary',{},T('Xem dạng bảng','Show as a table')),el('div',{class:'scroll'},el('table',{},el('thead',{},el('tr',{},el('th',{scope:'col'},T('Bài kiểm tra','Test case')),el('th',{class:'num',scope:'col'},T('Tỷ lệ giải được','Solved')))),el('tbody',{},...d.rates.map((x,i)=>el('tr',{},el('td',{},String(i+1)),el('td',{class:'num'},points(x)+'%'))))))));
 }
 
 function mark(form,field,text){
